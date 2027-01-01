@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My English｜英文單字學習中心</title>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, "Noto Sans TC", sans-serif;
+  background: #f3f6fa;
+  color: #243247;
+}
+
+header {
+  background: #172b4d;
+  color: white;
+  padding: 24px 20px;
+}
+
+.header-inner {
+  max-width: 1000px;
+  margin: auto;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 27px;
+  letter-spacing: 1px;
+}
+
+header p {
+  color: #c4d1e3;
+  margin-bottom: 0;
+}
+
+main {
+  max-width: 1000px;
+  margin: 28px auto;
+  padding: 0 16px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 12px 19px;
+  background: #244a78;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover { background: #37689e; }
+
+button.secondary {
+  background: #e5ebf3;
+  color: #243247;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 15px #172b4d0d;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 21px;
+  color: #172b4d;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 16px;
+  margin: 8px 0 14px;
+}
+
+.upload-area {
+  border: 2px dashed #a9b9cb;
+  border-radius: 10px;
+  padding: 28px 15px;
+  text-align: center;
+  background: #f8fafc;
+}
+
+#preview {
+  max-width: 100%;
+  max-height: 300px;
+  margin: 15px auto;
+  display: none;
+  border-radius: 8px;
+}
+
+.progress {
+  background: #e5eaf0;
+  height: 9px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+#bar {
+  background: #3478b9;
+  width: 0;
+  height: 100%;
+}
+
+.word {
+  padding: 13px;
+  border-bottom: 1px solid #edf0f4;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.word strong { color: #244a78; }
+
+.quiz-word {
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+  margin: 25px 0;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  text-align: left;
+  background: #edf2f8;
+  color: #243247;
+}
+
+.option:hover { background: #dce8f5; }
+
+#feedback {
+  font-weight: bold;
+  text-align: center;
+  margin: 15px;
+}
+
+.hidden { display: none; }
+
+.small {
+  color: #748397;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  .card { padding: 18px; }
+  nav button { flex: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>MY ENGLISH</h1>
+    <p>英文單字學習中心 · Vocabulary Learning System</p>
+  </div>
+</header>
+
+<main>
+
+<nav>
+  <button onclick="showPage('home')">學習首頁</button>
+  <button onclick="showPage('scan')">照片掃描</button>
+  <button onclick="showPage('quiz')">開始測驗</button>
+  <button onclick="showPage('words')">我的單字庫</button>
+</nav>
+
+<section id="home" class="page">
+  <div class="card">
+    <h2>Welcome to My English</h2>
+    <p>透過單字練習、照片辨識與測驗，建立自己的英文單字庫。</p>
+    <hr>
+    <p>目前單字數量：<strong id="total">0</strong></p>
+    <p>已完成測驗：<strong id="completed">0</strong> 次</p>
+    <p>最高測驗成績：<strong id="best">0</strong> 分</p>
+    <button onclick="showPage('scan')">開始掃描單字</button>
+    <button onclick="showPage('quiz')">開始英文測驗</button>
+  </div>
+</section>
+
+<section id="scan" class="page hidden">
+  <div class="card">
+    <h2>照片單字掃描</h2>
+    <p>上傳英文課本、講義或筆記照片，系統會辨識英文文字。</p>
+
+    <div class="upload-area">
+      <input type="file" id="photo" accept="image/*">
+      <img id="preview" alt="照片預覽">
+      <button onclick="scanPhoto()" id="scanBtn">開始辨識照片</button>
+    </div>
+
+    <div class="progress">
+      <div id="bar"></div>
+    </div>
+    <p id="status" class="small">等待上傳照片。</p>
+
+    <h3>辨識結果</h3>
+    <textarea id="ocrText" rows="6"
+      style="width:100%;padding:12px;border:1px solid #ccd5df;border-radius:8px"
+      placeholder="辨識出的英文文字會顯示在這裡，也可以自行修改。"></textarea>
+
+    <button onclick="extractWords()">整理英文單字</button>
+  </div>
+
+  <div class="card">
+    <h2>新增自己的單字</h2>
+    <input id="newWord" placeholder="輸入英文，例如 beautiful">
+    <input id="newMeaning" placeholder="輸入中文，例如 美麗的">
+    <button onclick="addManual()">加入單字庫</button>
+  </div>
+</section>
+
+<section id="quiz" class="page hidden">
+  <div class="card">
+    <h2>英文單字測驗</h2>
+    <label>測驗方式</label>
+    <select id="mode">
+      <option value="choice">英文選中文</option>
+      <option value="reverse">中文選英文</option>
+      <option value="typing">英文拼字測驗</option>
+    </select>
+
+    <button onclick="startQuiz()">開始測驗</button>
+
+    <div id="quizArea" class="hidden">
+      <p id="questionNumber" class="small"></p>
+      <div id="question" class="quiz-word"></div>
+      <div id="answers"></div>
+      <div id="feedback"></div>
+      <button id="nextBtn" class="hidden" onclick="nextQuestion()">下一題</button>
+    </div>
+
+    <div id="result"></div>
+  </div>
+</section>
+
+<section id="words" class="page hidden">
+  <div class="card">
+    <h2>我的單字庫</h2>
+    <p class="small">可以查看、修改及刪除自己收集的單字。</p>
+    <div id="wordList"></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+const dictionary = {
+  apple:"蘋果",
+  beautiful:"美麗的",
+  important:"重要的",
+  education:"教育",
+  environment:"環境",
+  knowledge:"知識",
+  opportunity:"機會",
+  develop:"發展",
+  improve:"改善",
+  language:"語言",
+  computer:"電腦",
+  student:"學生",
+  teacher:"老師",
+  happiness:"快樂",
+  success:"成功",
+  excellent:"優秀的",
+  wonderful:"精彩的",
+  experience:"經驗",
+  communicate:"溝通",
+  understand:"理解",
+  achieve:"達成",
+  create:"創造",
+  discover:"發現",
+  challenge:"挑戰",
+  practice:"練習",
+  photograph:"攝影",
+  music:"音樂",
+  cooking:"烹飪",
+  travel:"旅行",
+  culture:"文化"
+};
+
+let words = JSON.parse(localStorage.getItem("myEnglishWords") || "[]");
+let questions = [];
+let current = 0;
+let score = 0;
+let completed = Number(localStorage.getItem("completed") || 0);
+let best = Number(localStorage.getItem("best") || 0);
+
+function save() {
+  localStorage.setItem("myEnglishWords", JSON.stringify(words));
+  updateHome();
+}
+
+function updateHome() {
+  document.getElementById("total").textContent = words.length;
+  document.getElementById("completed").textContent = completed;
+  document.getElementById("best").textContent = best;
+}
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p =>
+    p.classList.add("hidden")
+  );
+  document.getElementById(id).classList.remove("hidden");
+  if(id === "words") renderWords();
+  updateHome();
+}
+
+document.getElementById("photo").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if(!file) return;
+  document.getElementById("preview").src = URL.createObjectURL(file);
+  document.getElementById("preview").style.display = "block";
+});
+
+async function scanPhoto() {
+  const file = document.getElementById("photo").files[0];
+  if(!file) {
+    alert("請先選擇一張照片！");
+    return;
+  }
+
+  const btn = document.getElementById("scanBtn");
+  btn.disabled = true;
+  document.getElementById("status").textContent = "正在辨識照片...";
+  document.getElementById("bar").style.width = "0%";
+
+  try {
+    const result = await Tesseract.recognize(file, "eng", {
+      logger: m => {
+        if(m.status === "recognizing text") {
+          document.getElementById("bar").style.width =
+            Math.round(m.progress * 100) + "%";
+          document.getElementById("status").textContent =
+            "辨識進度：" + Math.round(m.progress * 100) + "%";
+        }
+      }
+    });
+
+    document.getElementById("ocrText").value = result.data.text;
+    document.getElementById("status").textContent = "辨識完成！";
+  } catch(e) {
+    document.getElementById("status").textContent =
+      "辨識失敗，請檢查網路後再試一次。";
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function extractWords() {
+  const text = document.getElementById("ocrText").value;
+  const found = text.match(/[a-zA-Z]+(?:['-][a-zA-Z]+)*/g) || [];
+  let count = 0;
+
+  found.forEach(w => {
+    const word = w.toLowerCase();
+    if(word.length < 2) return;
+    if(words.some(x => x.en === word)) return;
+
+    words.push({
+      en: word,
+      zh: dictionary[word] || "請自行補充中文意思"
+    });
+    count++;
+  });
+
+  save();
+  alert("整理完成！新增 " + count + " 個單字。");
+}
+
+function addManual() {
+  const en = document.getElementById("newWord").value.trim().toLowerCase();
+  const zh = document.getElementById("newMeaning").value.trim();
+
+  if(!en || !zh) {
+    alert("請輸入英文與中文意思！");
+    return;
+  }
+
+  if(words.some(x => x.en === en)) {
+    alert("這個單字已經存在！");
+    return;
+  }
+
+  words.push({en, zh});
+  save();
+
+  document.getElementById("newWord").value = "";
+  document.getElementById("newMeaning").value = "";
+  alert("已加入單字庫！");
+}
+
+function renderWords() {
+  const list = document.getElementById("wordList");
+  list.innerHTML = "";
+
+  if(!words.length) {
+    list.textContent = "目前沒有單字，請先掃描照片或新增單字。";
+    return;
+  }
+
+  words.forEach((w,i) => {
+    const div = document.createElement("div");
+    div.className = "word";
+
+    const info = document.createElement("span");
+    const strong = document.createElement("strong");
+    strong.textContent = w.en;
+    info.append(strong, document.createTextNode(" — " + w.zh));
+
+    const del = document.createElement("button");
+    del.className = "secondary";
+    del.textContent = "刪除";
+    del.onclick = () => {
+      if(confirm("確定刪除這個單字嗎？")) {
+        words.splice(i,1);
+        save();
+        renderWords();
+      }
+    };
+
+    div.append(info,del);
+    list.append(div);
+  });
+}
+
+function startQuiz() {
+  if(words.length < 2) {
+    alert("至少需要兩個單字才能開始測驗！");
+    return;
+  }
+
+  questions = [...words].sort(() => Math.random() - 0.5).slice(0,10);
+  current = 0;
+  score = 0;
+
+  document.getElementById("result").textContent = "";
+  document.getElementById("quizArea").classList.remove("hidden");
+  showQuestion();
+}
+
+function showQuestion() {
+  const w = questions[current];
+  const mode = document.getElementById("mode").value;
+
+  document.getElementById("questionNumber").textContent =
+    "第 " + (current+1) + " / " + questions.length + " 題";
+
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("nextBtn").classList.add("hidden");
+
+  document.getElementById("question").textContent =
+    mode === "reverse" ? w.zh : w.en;
+
+  const area = document.getElementById("answers");
+  area.innerHTML = "";
+
+  if(mode === "typing") {
+    const input = document.createElement("input");
+    input.placeholder = "請輸入英文單字";
+    input.id = "typingAnswer";
+
+    const check = document.createElement("button");
+    check.textContent = "確認答案";
+    check.onclick = () => answer(input.value.trim().toLowerCase() === w.en);
+
+    area.append(input,check);
+    return;
+  }
+
+  let options = [w];
+  const others = words.filter(x => x.en !== w.en)
+    .sort(() => Math.random() - 0.5)
+    .slice(0,3);
+
+  options = [...options,...others].sort(() => Math.random() - 0.5);
+
+  options.forEach(item => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = mode === "reverse" ? item.en : item.zh;
+    btn.onclick = () => answer(item.en === w.en);
+    area.append(btn);
+  });
+}
+
+function answer(correct) {
+  const feedback = document.getElementById("feedback");
+  const buttons = document.querySelectorAll("#answers button");
+  buttons.forEach(b => b.disabled = true);
+
+  if(correct) {
+    score++;
+    feedback.textContent = "✓ 答對了！";
+    feedback.style.color = "#16804a";
+  } else {
+    feedback.textContent =
+      "✗ 正確答案：" + questions[current].en +
+      " — " + questions[current].zh;
+    feedback.style.color = "#c04444";
+  }
+
+  document.getElementById("nextBtn").classList.remove("hidden");
+}
+
+function nextQuestion() {
+  current++;
+
+  if(current >= questions.length) {
+    completed++;
+    const result = Math.round(score / questions.length * 100);
+    best = Math.max(best,result);
+
+    localStorage.setItem("completed",completed);
+    localStorage.setItem("best",best);
+
+    document.getElementById("quizArea").classList.add("hidden");
+    document.getElementById("result").innerHTML =
+      "<h2>測驗完成！</h2>" +
+      "<p>答對題數：" + score + " / " + questions.length + "</p>" +
+      "<p>正確率：" + result + "%</p>" +
+      "<button onclick='startQuiz()'>再測驗一次</button>";
+
+    updateHome();
+    return;
+  }
+
+  showQuestion();
+}
+
+updateHome();
+</script>
+
+</body>
+</html>
