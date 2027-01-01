@@ -24,9 +24,7 @@ header{
 main{max-width:620px;margin:auto;padding:20px 17px}
 .page{display:none}
 .page.active{display:block}
-.profile{
- display:flex;align-items:center;gap:18px;padding:12px 0 20px
-}
+.profile{display:flex;align-items:center;gap:18px;padding:12px 0 20px}
 .avatar{
  width:82px;height:82px;border-radius:50%;
  background:linear-gradient(135deg,#d5b879,#574a72);
@@ -112,7 +110,6 @@ label{font-size:12px;color:#c8c5bd}
 }
 .nav-item span{font-size:20px}
 .nav-item.active{color:#d8bd82}
-.nav-item.active span{transform:scale(1.08)}
 .hero{
  text-align:center;padding:28px 12px 20px;
  background:linear-gradient(145deg,#24283a,#171b29);
@@ -125,9 +122,7 @@ label{font-size:12px;color:#c8c5bd}
  height:5px;background:#34394a;border-radius:5px;margin-top:12px;overflow:hidden
 }
 .progress div{height:100%;background:#d8bd82;width:0}
-.question{
- text-align:center;padding:32px 10px 22px
-}
+.question{text-align:center;padding:32px 10px 22px}
 .question .number{font-size:12px;color:#d8bd82;letter-spacing:2px}
 .question h2{font-family:Georgia,serif;font-size:34px;margin:18px 0}
 .question p{color:#a7aab4;font-size:13px}
@@ -181,7 +176,6 @@ label{font-size:12px;color:#c8c5bd}
 <section id="words" class="page">
  <div class="section-title"><h3>VOCABULARY</h3><span>我的單字庫</span></div>
  <div id="wordGroups"></div>
- <div id="wordList"></div>
 </section>
 
 <section id="add" class="page">
@@ -323,7 +317,6 @@ function renderWords(){
   </div>`;
  });
  document.getElementById("wordGroups").innerHTML=html||'<div class="empty">目前還沒有單字</div>';
- document.getElementById("wordList").innerHTML="";
 }
 function toggleGroup(n){
  let el=document.getElementById("list"+n);
