@@ -4,584 +4,440 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My English｜音樂系英文單字室</title>
+<title>MY ENGLISH</title>
 <style>
-:root {
-  --navy:#101c32;
-  --cream:#f7f3e9;
-  --paper:#fffdf8;
-  --gold:#c9a96e;
-  --ink:#263247;
-  --muted:#7d8490;
-  --line:#e8e0d1;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10131d;color:#f5f1e8;
+ font-family:Arial,"Noto Sans TC",sans-serif;
+ padding-bottom:85px
 }
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body {
-  margin:0;
-  background:var(--cream);
-  color:var(--ink);
-  font-family:"Noto Serif TC","Songti TC",serif;
-  line-height:1.7;
+header{
+ height:58px;padding:0 20px;display:flex;
+ align-items:center;justify-content:space-between;
+ border-bottom:1px solid #292d39;
+ position:sticky;top:0;background:#10131d;z-index:5
 }
-header {
-  background:var(--navy);
-  color:var(--cream);
-  position:relative;
-  overflow:hidden;
-  padding:28px 20px 42px;
+.logo{font-family:Georgia,serif;font-size:23px;letter-spacing:2px}
+.logo span{color:#d2b477}
+.small{font-size:12px;color:#9da2ad;letter-spacing:2px}
+main{max-width:620px;margin:auto;padding:20px 17px}
+.page{display:none}
+.page.active{display:block}
+.profile{
+ display:flex;align-items:center;gap:18px;padding:12px 0 20px
 }
-header:before,header:after {
-  content:"";
-  position:absolute;
-  left:-5%;
-  right:-5%;
-  height:34px;
-  background:repeating-linear-gradient(
-    to bottom,
-    transparent 0 5px,
-    rgba(201,169,110,.28) 6px 7px
-  );
-  transform:rotate(-5deg);
-  pointer-events:none;
+.avatar{
+ width:82px;height:82px;border-radius:50%;
+ background:linear-gradient(135deg,#d5b879,#574a72);
+ padding:3px;flex-shrink:0
 }
-header:before { top:22px; }
-header:after { bottom:18px; transform:rotate(4deg); }
-.top {
-  max-width:960px;
-  margin:auto;
-  position:relative;
-  z-index:1;
+.avatar-inner{
+ background:#171b29;border-radius:50%;height:100%;
+ display:grid;place-items:center;font-size:34px
 }
-.brand {
-  font:600 12px Arial,sans-serif;
-  letter-spacing:4px;
-  color:var(--gold);
+.profile h2{font-size:19px;margin:0 0 7px}
+.stats{display:flex;gap:22px}
+.stat{text-align:center;font-size:12px;color:#aaa}
+.stat b{display:block;color:#fff;font-size:17px;margin-bottom:3px}
+.bio{font-size:13px;color:#c5c5c8;line-height:1.7}
+.bio em{color:#d2b477;font-style:normal}
+hr{border:0;border-top:1px solid #292d39;margin:17px 0}
+.section-title{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:24px 0 14px
 }
-h1 {
-  font-size:clamp(30px,7vw,48px);
-  font-weight:500;
-  letter-spacing:2px;
-  margin:12px 0 4px;
+.section-title h3{font-size:16px;letter-spacing:1px;margin:0}
+.section-title span{font-size:11px;color:#aaa}
+.highlights{display:flex;gap:15px;overflow-x:auto;padding:5px 0 12px}
+.highlight{min-width:65px;text-align:center;font-size:11px;color:#c8c8ca}
+.ring{
+ width:57px;height:57px;margin:0 auto 7px;border-radius:50%;
+ padding:3px;background:linear-gradient(135deg,#d8bc83,#76608c)
 }
-.sub { color:#d8d1c4; font-size:14px; }
-.note {
-  position:absolute;
-  right:5%;
-  top:12px;
-  color:rgba(201,169,110,.45);
-  font-size:76px;
-  line-height:1;
+.ring div{
+ height:100%;border-radius:50%;background:#202536;
+ display:grid;place-items:center;font-size:20px
 }
-nav {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  max-width:960px;
-  margin:18px auto 0;
-  position:relative;
-  z-index:1;
+.card{
+ background:#1b2030;border:1px solid #303447;
+ border-radius:15px;padding:16px;margin-bottom:12px
 }
-nav a {
-  color:#eee8dc;
-  text-decoration:none;
-  border:1px solid rgba(255,255,255,.2);
-  border-radius:30px;
-  padding:7px 14px;
-  font:13px Arial,sans-serif;
+.group-card{display:flex;align-items:center;gap:13px}
+.group-icon{
+ width:48px;height:48px;border-radius:12px;
+ background:#292b3b;display:grid;place-items:center;
+ color:#d8bd82;font-size:21px;flex-shrink:0
 }
-nav a:hover { background:var(--gold); color:var(--navy); }
-main {
-  max-width:960px;
-  margin:28px auto;
-  padding:0 16px;
+.group-info{flex:1;min-width:0}
+.group-info b{font-size:14px}
+.group-info p{font-size:11px;color:#9da2ad;margin:5px 0 0}
+.gold{color:#d8bd82}
+button{
+ border:0;border-radius:9px;padding:11px 16px;
+ background:#d4b678;color:#171923;font-weight:bold;
+ cursor:pointer;font-size:13px
 }
-.hero {
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:26px 22px;
+button.secondary{
+ background:#292e40;color:#e5d9bd;border:1px solid #454a5c
 }
-.eyebrow {
-  font:11px Arial,sans-serif;
-  letter-spacing:3px;
-  color:#9b8050;
+button.danger{background:#4b2830;color:#f1c6c6}
+button:disabled{opacity:.4}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+input{
+ width:100%;padding:14px;border-radius:10px;
+ background:#171b29;border:1px solid #41465a;
+ color:white;font-size:15px;outline:none;margin:7px 0 13px
 }
-.hero h2 {
-  font-size:25px;
-  font-weight:500;
-  margin:7px 0;
+label{font-size:12px;color:#c8c5bd}
+.form-card{margin-top:15px}
+.word-row{
+ display:flex;justify-content:space-between;gap:10px;
+ padding:12px 0;border-bottom:1px solid #303447;
+ align-items:center
 }
-.hero p { color:var(--muted); margin:0 0 18px; }
-.actions { display:flex; gap:10px; flex-wrap:wrap; }
-.btn {
-  border:0;
-  border-radius:30px;
-  padding:11px 19px;
-  background:var(--navy);
-  color:white;
-  font-size:14px;
-  cursor:pointer;
+.word-row:last-child{border:0}
+.word-row small{color:#a4a7b1}
+.bottom-nav{
+ position:fixed;bottom:0;left:0;right:0;
+ height:68px;background:#151927;
+ border-top:1px solid #303447;
+ display:flex;justify-content:space-around;align-items:center;
+ z-index:10
 }
-.btn.gold { background:var(--gold); color:#17243a; }
-.btn.light { background:#eee8dc; color:var(--ink); }
-.btn:disabled { opacity:.45; cursor:not-allowed; }
-.stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin:16px 0 28px;
+.nav-item{
+ background:none;color:#858b9b;padding:8px 5px;
+ font-size:10px;display:flex;flex-direction:column;
+ align-items:center;gap:4px;min-width:48px
 }
-.stat {
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:14px;
-  text-align:center;
+.nav-item span{font-size:20px}
+.nav-item.active{color:#d8bd82}
+.nav-item.active span{transform:scale(1.08)}
+.hero{
+ text-align:center;padding:28px 12px 20px;
+ background:linear-gradient(145deg,#24283a,#171b29);
+ border-radius:18px;margin:15px 0
 }
-.stat strong {
-  display:block;
-  font:26px Georgia,serif;
-  color:#9b8050;
+.hero .music{font-size:30px;color:#d8bd82}
+.hero h2{font-family:Georgia,serif;font-weight:normal;letter-spacing:3px}
+.hero p{font-size:12px;color:#aeb1bb}
+.progress{
+ height:5px;background:#34394a;border-radius:5px;margin-top:12px;overflow:hidden
 }
-.stat span { font-size:12px; color:var(--muted); }
-section { margin:28px 0; scroll-margin-top:18px; }
-.section-head {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-bottom:13px;
+.progress div{height:100%;background:#d8bd82;width:0}
+.question{
+ text-align:center;padding:32px 10px 22px
 }
-.section-head h2 {
-  font-size:21px;
-  font-weight:500;
-  margin:0;
-}
-.section-head:after {
-  content:"";
-  height:1px;
-  background:var(--gold);
-  opacity:.55;
-  flex:1;
-}
-.panel {
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:20px;
-}
-label {
-  display:block;
-  font-size:13px;
-  color:#596273;
-  margin:10px 0 5px;
-}
-input,select {
-  width:100%;
-  border:1px solid #ddd5c7;
-  border-radius:9px;
-  padding:11px 12px;
-  background:white;
-  color:var(--ink);
-  font-size:15px;
-}
-.formgrid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-.formgrid .full { grid-column:1/-1; }
-.hint { font-size:12px; color:var(--muted); margin-top:8px; }
-.quizbox { display:none; }
-.question {
-  font-size:25px;
-  text-align:center;
-  margin:18px 0 22px;
-  min-height:42px;
-}
-.choices {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
-.choice {
-  border:1px solid var(--line);
-  border-radius:10px;
-  background:white;
-  padding:13px;
-  text-align:center;
-  font-size:15px;
-  cursor:pointer;
-  color:var(--ink);
-}
-.choice:hover { border-color:var(--gold); background:#fbf6eb; }
-.feedback {
-  text-align:center;
-  min-height:28px;
-  margin:14px 0;
-  color:#8c6c35;
-}
-.wordlist { display:grid; gap:8px; }
-.word {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  border-bottom:1px solid var(--line);
-  padding:10px 2px;
-}
-.word strong { font:17px Georgia,serif; }
-.word small {
-  display:block;
-  color:var(--muted);
-  font-size:12px;
-}
-.delete {
-  border:0;
-  background:#f1ece3;
-  color:#806b4c;
-  border-radius:20px;
-  padding:6px 11px;
-  cursor:pointer;
-}
-footer {
-  text-align:center;
-  color:#8a8b8b;
-  font-size:12px;
-  padding:30px 12px 40px;
-}
-@media(max-width:560px) {
-  main { margin-top:18px; }
-  .hero { padding:21px 17px; }
-  .stats { gap:7px; }
-  .stat { padding:10px 4px; }
-  .stat strong { font-size:22px; }
-  .formgrid { grid-template-columns:1fr; }
-  .formgrid .full { grid-column:auto; }
-  .choices { grid-template-columns:1fr; }
-  .word { align-items:flex-start; }
+.question .number{font-size:12px;color:#d8bd82;letter-spacing:2px}
+.question h2{font-family:Georgia,serif;font-size:34px;margin:18px 0}
+.question p{color:#a7aab4;font-size:13px}
+.feedback{min-height:26px;font-size:13px;margin:8px 0}
+.result{text-align:center;padding:30px 10px}
+.result h2{font-family:Georgia,serif;font-size:36px;color:#d8bd82}
+.empty{text-align:center;color:#9297a4;padding:30px 10px;font-size:13px}
+.record{
+ display:flex;justify-content:space-between;
+ padding:12px 0;border-bottom:1px solid #303447;font-size:13px
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="top">
-    <div class="brand">MY ENGLISH · MUSIC STUDY</div>
-    <h1>音樂系英文單字室</h1>
-    <div class="sub">讓每個單字，都有自己的旋律。</div>
-    <div class="note">♪</div>
-  </div>
-  <nav>
-    <a href="#home">學習首頁</a>
-    <a href="#add">新增單字</a>
-    <a href="#quiz">開始測驗</a>
-    <a href="#library">我的單字庫</a>
-  </nav>
+ <div class="logo">MY <span>ENGLISH</span></div>
+ <div class="small">LEARN · LISTEN · GROW</div>
 </header>
 
 <main>
-<section id="home" class="hero">
-  <div class="eyebrow">A QUIET PLACE TO LEARN</div>
-  <h2>今天，也為自己留一段學習的時間。</h2>
-  <p>慢慢累積單字，透過小測驗熟悉它們。像練習一首曲子一樣，一次比一次更熟練。</p>
-  <div class="actions">
-    <a class="btn gold" href="#add" style="text-decoration:none">＋ 新增英文單字</a>
-    <a class="btn light" href="#quiz" style="text-decoration:none">開始今日測驗</a>
+<section id="home" class="page active">
+ <div class="profile">
+  <div class="avatar"><div class="avatar-inner">♫</div></div>
+  <div>
+   <h2>My English Diary</h2>
+   <div class="stats">
+    <div class="stat"><b id="totalStat">0</b>單字</div>
+    <div class="stat"><b id="groupStat">0</b>分組</div>
+    <div class="stat"><b id="testStat">0</b>測驗</div>
+   </div>
   </div>
+ </div>
+ <div class="bio">
+  <em>✦ A little progress every day.</em><br>
+  用音樂的節奏，慢慢累積英文的力量。<br>
+  Welcome to my learning space ♡
+ </div>
+ <hr>
+ <div class="section-title"><h3>MY COLLECTION</h3><span>單字收藏</span></div>
+ <div class="highlights">
+  <div class="highlight"><div class="ring"><div>♫</div></div>Music</div>
+  <div class="highlight"><div class="ring"><div>✎</div></div>Study</div>
+  <div class="highlight"><div class="ring"><div>✦</div></div>Practice</div>
+  <div class="highlight"><div class="ring"><div>♡</div></div>Progress</div>
+ </div>
+ <div class="section-title"><h3>MY VOCABULARY</h3><span>每 50 個單字一組</span></div>
+ <div id="homeGroups"></div>
 </section>
 
-<div class="stats">
-  <div class="stat"><strong id="totalWords">0</strong><span>收藏單字</span></div>
-  <div class="stat"><strong id="quizCount">0</strong><span>完成測驗</span></div>
-  <div class="stat"><strong id="bestScore">—</strong><span>最佳答對率</span></div>
-</div>
-
-<section id="add">
-  <div class="section-head"><h2>新增自己的單字</h2></div>
-  <div class="panel">
-    <form id="wordForm" class="formgrid">
-      <div>
-        <label for="english">英文單字</label>
-        <input id="english" required placeholder="例如：melody">
-      </div>
-      <div>
-        <label for="chinese">中文意思</label>
-        <input id="chinese" required placeholder="例如：旋律">
-      </div>
-      <div class="full">
-        <button class="btn gold" type="submit">收藏這個單字</button>
-      </div>
-    </form>
-    <div class="hint">可以加入課堂單字、閱讀時遇到的字，或音樂相關英文。</div>
-  </div>
+<section id="words" class="page">
+ <div class="section-title"><h3>VOCABULARY</h3><span>我的單字庫</span></div>
+ <div id="wordGroups"></div>
+ <div id="wordList"></div>
 </section>
 
-<section id="quiz">
-  <div class="section-head"><h2>單字小測驗</h2></div>
-  <div class="panel">
-    <label for="mode">選擇測驗方式</label>
-    <select id="mode">
-      <option value="en-zh">看英文，選中文</option>
-      <option value="zh-en">看中文，選英文</option>
-      <option value="spell">英文拼字</option>
-    </select>
-    <div class="actions" style="margin-top:14px">
-      <button class="btn" id="startBtn" type="button">開始測驗</button>
-    </div>
-
-    <div class="quizbox" id="quizBox">
-      <div class="hint" id="progress"></div>
-      <div class="question" id="question"></div>
-      <div id="choices" class="choices"></div>
-      <div id="spellArea" style="display:none">
-        <input id="spellInput" autocomplete="off" placeholder="輸入英文答案">
-        <button class="btn gold" id="checkSpell" type="button" style="margin-top:10px">確認答案</button>
-      </div>
-      <div class="feedback" id="feedback"></div>
-      <div class="actions" style="justify-content:center">
-        <button class="btn light" id="nextBtn" type="button" style="display:none">下一題</button>
-      </div>
-    </div>
-  </div>
+<section id="add" class="page">
+ <div class="hero">
+  <div class="music">♫</div>
+  <h2>NEW VOCABULARY</h2>
+  <p>把今天學到的單字收藏起來</p>
+ </div>
+ <div class="card form-card">
+  <label>ENGLISH WORD 英文單字</label>
+  <input id="englishInput" placeholder="例如：beautiful">
+  <label>CHINESE MEANING 中文意思</label>
+  <input id="chineseInput" placeholder="例如：美麗的">
+  <button style="width:100%" onclick="addWord()">＋ 新增單字</button>
+ </div>
+ <p class="small" style="line-height:1.8;margin-top:15px">
+  單字會依照新增順序自動編號。每 50 個單字會自動建立一組。
+ </p>
 </section>
 
-<section id="library">
-  <div class="section-head"><h2>我的單字庫</h2></div>
-  <div class="panel">
-    <div id="wordList" class="wordlist"></div>
-    <div class="hint" id="emptyHint">目前還沒有自訂單字，從上方開始收藏吧。</div>
+<section id="stats" class="page">
+ <div class="section-title"><h3>MY PROGRESS</h3><span>學習紀錄</span></div>
+ <div class="hero">
+  <div class="music">♬</div>
+  <h2 id="scoreTotal">0</h2>
+  <p>累積測驗次數</p>
+ </div>
+ <div id="statsList"></div>
+</section>
+
+<section id="test" class="page">
+ <div class="section-title"><h3>ENGLISH TEST</h3><span id="testGroupName"></span></div>
+ <div class="card">
+  <div class="question">
+   <div class="number" id="questionNumber">QUESTION 01</div>
+   <h2 id="questionZh">準備好了嗎？</h2>
+   <p>請輸入這個中文意思的英文單字</p>
   </div>
+  <input id="answerInput" placeholder="Type your answer..." autocomplete="off">
+  <div class="feedback" id="feedback"></div>
+  <button id="checkButton" style="width:100%" onclick="checkAnswer()">確認答案</button>
+  <button id="nextButton" class="secondary" style="width:100%;margin-top:9px;display:none" onclick="nextQuestion()">下一題 →</button>
+  <div class="progress"><div id="testProgress"></div></div>
+  <p class="small" id="testCount" style="text-align:center"></p>
+ </div>
+ <button class="secondary" onclick="showPage('words')">返回單字列表</button>
+</section>
+
+<section id="result" class="page">
+ <div class="result">
+  <div class="music">♫</div>
+  <h2 id="resultPercent">0%</h2>
+  <h3>TEST COMPLETED</h3>
+  <p id="resultText" class="bio"></p>
+  <div class="btnrow" style="justify-content:center">
+   <button onclick="startTest(currentGroup,false)">再測一次</button>
+   <button class="secondary" onclick="retryWrong()">重測錯題</button>
+   <button class="secondary" onclick="showPage('home')">回首頁</button>
+  </div>
+ </div>
+ <div id="wrongList" class="card"></div>
 </section>
 </main>
 
-<footer>♪ &nbsp; LISTEN · LEARN · REPEAT &nbsp; ♪</footer>
+<nav class="bottom-nav">
+ <button class="nav-item active" data-page="home" onclick="showPage('home')"><span>⌂</span>首頁</button>
+ <button class="nav-item" data-page="words" onclick="showPage('words')"><span>▤</span>單字</button>
+ <button class="nav-item" data-page="add" onclick="showPage('add')"><span>＋</span>新增</button>
+ <button class="nav-item" data-page="stats" onclick="showPage('stats')"><span>◷</span>成績</button>
+</nav>
 
 <script>
-const starter = [
-["apple","蘋果"],
-["beautiful","美麗的"],
-["brave","勇敢的"],
-["calm","平靜的"],
-["change","改變"],
-["choice","選擇"],
-["create","創造"],
-["dream","夢想"],
-["enjoy","享受"],
-["freedom","自由"],
-["gentle","溫柔的"],
-["harmony","和諧"],
-["journey","旅程"],
-["knowledge","知識"],
-["light","光；輕的"],
-["melody","旋律"],
-["memory","記憶"],
-["moment","片刻"],
-["music","音樂"],
-["peace","和平；平靜"],
-["practice","練習"],
-["quiet","安靜的"],
-["rhythm","節奏"],
-["smile","微笑"],
-["sound","聲音"],
-["strength","力量"],
-["success","成功"],
-["wonder","驚奇"],
-["wonderful","精彩的"],
-["write","寫"]
-];
+let words=JSON.parse(localStorage.getItem("musicWords")||"[]");
+let records=JSON.parse(localStorage.getItem("musicRecords")||"[]");
+let currentGroup=1,questions=[],questionIndex=0,correct=0,wrong=[];
+let answered=false;
 
-let custom = JSON.parse(localStorage.getItem("myEnglishWords") || "[]");
-let quizCount = Number(localStorage.getItem("myEnglishQuizCount") || 0);
-let best = Number(localStorage.getItem("myEnglishBest") || 0);
-
-let questions = [];
-let index = 0;
-let score = 0;
-let answered = false;
-
-const $ = id => document.getElementById(id);
-
-function allWords() {
-  return [
-    ...starter.map(w => ({en:w[0],zh:w[1]})),
-    ...custom
-  ];
+function save(){
+ localStorage.setItem("musicWords",JSON.stringify(words));
+ localStorage.setItem("musicRecords",JSON.stringify(records));
 }
-
-function save() {
-  localStorage.setItem("myEnglishWords",JSON.stringify(custom));
-  render();
+function groups(){
+ let result=[];
+ for(let i=0;i<words.length;i+=50){
+  result.push({number:result.length+1,items:words.slice(i,i+50)});
+ }
+ return result;
 }
-
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g,c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#39;"
-  }[c]));
+function groupLabel(n){
+ let start=(n-1)*50+1;
+ let end=Math.min(n*50,words.length);
+ return String(start).padStart(4,"0")+" – "+String(end).padStart(4,"0");
 }
-
-function render() {
-  $("totalWords").textContent = allWords().length;
-  $("quizCount").textContent = quizCount;
-  $("bestScore").textContent = best ? best+"%" : "—";
-
-  $("wordList").innerHTML = custom.map((w,i) => `
-    <div class="word">
-      <div>
-        <strong>${escapeHtml(w.en)}</strong>
-        <small>${escapeHtml(w.zh)}</small>
-      </div>
-      <button class="delete" data-delete="${i}">刪除</button>
-    </div>
-  `).join("");
-
-  $("emptyHint").style.display = custom.length ? "none" : "block";
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav-item").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===id);
+ });
+ if(id==="home")renderHome();
+ if(id==="words")renderWords();
+ if(id==="stats")renderStats();
+ window.scrollTo(0,0);
 }
-
-$("wordForm").addEventListener("submit",e => {
-  e.preventDefault();
-  const en = $("english").value.trim();
-  const zh = $("chinese").value.trim();
-
-  if (!en || !zh) return;
-
-  if (allWords().some(w => w.en.toLowerCase() === en.toLowerCase())) {
-    alert("這個英文單字已經在單字庫裡了！");
-    return;
-  }
-
-  custom.push({en,zh});
-  save();
-  e.target.reset();
-  alert("已收藏單字！");
+function renderHome(){
+ document.getElementById("totalStat").textContent=words.length;
+ document.getElementById("groupStat").textContent=groups().length;
+ document.getElementById("testStat").textContent=records.length;
+ let html="";
+ groups().forEach(g=>{
+  let rs=records.filter(r=>r.group===g.number);
+  let best=rs.length?Math.max(...rs.map(r=>r.percent)):0;
+  html+=`<div class="card group-card">
+   <div class="group-icon">♫</div>
+   <div class="group-info"><b>GROUP ${String(g.number).padStart(2,"0")}</b>
+   <p>${groupLabel(g.number)}　·　${g.items.length} 個單字</p>
+   <p>最高成績：${best}%</p></div>
+   <button onclick="startTest(${g.number},false)">測驗</button>
+  </div>`;
+ });
+ document.getElementById("homeGroups").innerHTML=html||'<div class="empty">還沒有單字，先新增你的第一個單字吧 ♡</div>';
+}
+function renderWords(){
+ let html="";
+ groups().forEach(g=>{
+  html+=`<div class="card">
+   <div class="section-title"><h3>GROUP ${String(g.number).padStart(2,"0")}</h3><span>${g.items.length} WORDS</span></div>
+   <p class="small">${groupLabel(g.number)}</p>
+   <div class="btnrow">
+    <button onclick="toggleGroup(${g.number})">查看單字</button>
+    <button class="secondary" onclick="startTest(${g.number},false)">開始測驗</button>
+   </div>
+   <div id="list${g.number}" style="display:none">
+    ${g.items.map(w=>`<div class="word-row">
+     <div><b>${String(words.indexOf(w)+1).padStart(4,"0")}　${escapeHTML(w.en)}</b><br><small>${escapeHTML(w.zh)}</small></div>
+     <button class="danger" onclick="deleteWord('${w.id}')">刪除</button>
+    </div>`).join("")}
+   </div>
+  </div>`;
+ });
+ document.getElementById("wordGroups").innerHTML=html||'<div class="empty">目前還沒有單字</div>';
+ document.getElementById("wordList").innerHTML="";
+}
+function toggleGroup(n){
+ let el=document.getElementById("list"+n);
+ el.style.display=el.style.display==="none"?"block":"none";
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function addWord(){
+ let en=document.getElementById("englishInput").value.trim();
+ let zh=document.getElementById("chineseInput").value.trim();
+ if(!en||!zh){alert("請輸入英文單字和中文意思");return}
+ words.push({id:String(Date.now())+Math.random(),en,zh});
+ save();
+ document.getElementById("englishInput").value="";
+ document.getElementById("chineseInput").value="";
+ alert("單字新增成功！");
+ renderHome();
+}
+function deleteWord(id){
+ if(!confirm("確定刪除這個單字嗎？"))return;
+ words=words.filter(w=>w.id!==id);
+ save();renderWords();renderHome();
+}
+function startTest(group,onlyWrong){
+ currentGroup=group;
+ let g=groups().find(x=>x.number===group);
+ if(!g)return;
+ questions=onlyWrong?wrong.slice():g.items.slice();
+ if(!questions.length){alert("目前沒有錯題！");return}
+ questions.sort(()=>Math.random()-.5);
+ questionIndex=0;correct=0;wrong=[];answered=false;
+ document.getElementById("testGroupName").textContent="GROUP "+group;
+ showPage("test");renderQuestion();
+}
+function renderQuestion(){
+ let w=questions[questionIndex];
+ answered=false;
+ document.getElementById("questionNumber").textContent=
+ "QUESTION "+String(questionIndex+1).padStart(2,"0");
+ document.getElementById("questionZh").textContent=w.zh;
+ document.getElementById("answerInput").value="";
+ document.getElementById("feedback").textContent="";
+ document.getElementById("checkButton").style.display="block";
+ document.getElementById("nextButton").style.display="none";
+ document.getElementById("testCount").textContent=
+ (questionIndex+1)+" / "+questions.length;
+ document.getElementById("testProgress").style.width=
+ (questionIndex/questions.length*100)+"%";
+ document.getElementById("answerInput").focus();
+}
+function checkAnswer(){
+ if(answered)return;
+ let answer=document.getElementById("answerInput").value.trim().toLowerCase();
+ if(!answer){alert("請輸入答案");return}
+ let w=questions[questionIndex];
+ let feedback=document.getElementById("feedback");
+ answered=true;
+ if(answer===w.en.trim().toLowerCase()){
+  correct++;
+  feedback.textContent="✓ 答對了！";
+  feedback.style.color="#d8bd82";
+ }else{
+  wrong.push(w);
+  feedback.textContent="✗ 正確答案："+w.en;
+  feedback.style.color="#f09b9b";
+ }
+ document.getElementById("checkButton").style.display="none";
+ document.getElementById("nextButton").style.display="block";
+ document.getElementById("nextButton").textContent=
+ questionIndex===questions.length-1?"查看成績 →":"下一題 →";
+}
+function nextQuestion(){
+ if(questionIndex<questions.length-1){
+  questionIndex++;renderQuestion();
+ }else finishTest();
+}
+function finishTest(){
+ let percent=Math.round(correct/questions.length*100);
+ records.push({group:currentGroup,date:new Date().toLocaleString("zh-TW"),correct,total:questions.length,percent});
+ save();
+ document.getElementById("resultPercent").textContent=percent+"%";
+ document.getElementById("resultText").textContent=
+ "答對 "+correct+" 題，共 "+questions.length+" 題。繼續保持學習的節奏！";
+ document.getElementById("wrongList").innerHTML=
+ "<b>本次錯題</b>"+(wrong.length?wrong.map(w=>`<div class="word-row"><div><b>${escapeHTML(w.en)}</b><br><small>${escapeHTML(w.zh)}</small></div></div>`).join(""):'<p class="gold">太棒了！本次全部答對 ♡</p>');
+ showPage("result");
+}
+function retryWrong(){
+ if(!wrong.length){alert("這次沒有錯題！");return}
+ startTest(currentGroup,true);
+}
+function renderStats(){
+ document.getElementById("scoreTotal").textContent=records.length;
+ let html="";
+ groups().forEach(g=>{
+  let rs=records.filter(r=>r.group===g.number);
+  let best=rs.length?Math.max(...rs.map(r=>r.percent)):0;
+  let latest=rs.length?rs[rs.length-1].percent:"—";
+  html+=`<div class="card">
+   <b>GROUP ${String(g.number).padStart(2,"0")}</b>
+   <div class="record"><span>測驗次數</span><b>${rs.length}</b></div>
+   <div class="record"><span>最高成績</span><b class="gold">${best}%</b></div>
+   <div class="record"><span>最近成績</span><b>${latest}${latest==="—"?"":"%"}</b></div>
+  </div>`;
+ });
+ document.getElementById("statsList").innerHTML=html||'<div class="empty">完成第一次測驗後，成績會顯示在這裡。</div>';
+}
+document.getElementById("answerInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter"){
+  if(answered)nextQuestion();else checkAnswer();
+ }
 });
-
-$("wordList").addEventListener("click",e => {
-  const i = e.target.dataset.delete;
-  if (i !== undefined && confirm("確定刪除這個單字嗎？")) {
-    custom.splice(Number(i),1);
-    save();
-  }
-});
-
-function startQuiz() {
-  const pool = allWords();
-
-  if (pool.length < 4) {
-    alert("單字數量不足，請先新增至少四個單字。");
-    return;
-  }
-
-  questions = [...pool]
-    .sort(() => Math.random() - 0.5)
-    .slice(0,Math.min(10,pool.length));
-
-  index = 0;
-  score = 0;
-  $("quizBox").style.display = "block";
-  $("nextBtn").textContent = "下一題";
-  showQuestion();
-}
-
-function showQuestion() {
-  if (index >= questions.length) {
-    finishQuiz();
-    return;
-  }
-
-  answered = false;
-  const w = questions[index];
-  const mode = $("mode").value;
-
-  $("progress").textContent = "第 " + (index+1) + " / " + questions.length + " 題";
-  $("feedback").textContent = "";
-  $("nextBtn").style.display = "none";
-  $("choices").innerHTML = "";
-  $("spellArea").style.display = mode === "spell" ? "block" : "none";
-  $("spellInput").value = "";
-  $("spellInput").disabled = false;
-  $("checkSpell").disabled = false;
-
-  if (mode === "spell") {
-    $("question").textContent = w.zh;
-    return;
-  }
-
-  $("question").textContent = mode === "en-zh" ? w.en : w.zh;
-  const correct = mode === "en-zh" ? w.zh : w.en;
-
-  const others = allWords()
-    .map(x => mode === "en-zh" ? x.zh : x.en)
-    .filter(x => x !== correct);
-
-  const options = [
-    correct,
-    ...others.sort(() => Math.random() - 0.5).slice(0,3)
-  ].sort(() => Math.random() - 0.5);
-
-  options.forEach(value => {
-    const button = document.createElement("button");
-    button.className = "choice";
-    button.textContent = value;
-    button.onclick = () => answer(value === correct,correct);
-    $("choices").appendChild(button);
-  });
-}
-
-function answer(ok,correct) {
-  if (answered) return;
-  answered = true;
-  if (ok) score++;
-
-  $("feedback").textContent = ok ? "答對了！♪" : "正確答案：" + correct;
-  $("choices").querySelectorAll("button").forEach(b => b.disabled = true);
-  $("checkSpell").disabled = true;
-  $("spellInput").disabled = true;
-  $("nextBtn").style.display = "inline-block";
-}
-
-$("checkSpell").onclick = () => {
-  if (answered) return;
-  const correct = questions[index].en;
-  answer(
-    $("spellInput").value.trim().toLowerCase() === correct.toLowerCase(),
-    correct
-  );
-};
-
-$("spellInput").addEventListener("keydown",e => {
-  if (e.key === "Enter") $("checkSpell").click();
-});
-
-$("nextBtn").onclick = () => {
-  index++;
-  showQuestion();
-};
-
-function finishQuiz() {
-  const rate = Math.round(score / questions.length * 100);
-  quizCount++;
-  best = Math.max(best,rate);
-
-  localStorage.setItem("myEnglishQuizCount",quizCount);
-  localStorage.setItem("myEnglishBest",best);
-  render();
-
-  $("question").textContent = "本次答對 " + score + " / " + questions.length + " 題";
-  $("progress").textContent = "測驗完成";
-  $("choices").innerHTML = "";
-  $("spellArea").style.display = "none";
-  $("feedback").textContent = "答對率：" + rate + "% ♪";
-
-  $("nextBtn").textContent = "再測驗一次";
-  $("nextBtn").style.display = "inline-block";
-  $("nextBtn").onclick = startQuiz;
-}
-
-$("startBtn").onclick = startQuiz;
-
-render();
+renderHome();
 </script>
 </body>
 </html>
